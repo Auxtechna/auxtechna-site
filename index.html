@@ -501,6 +501,56 @@
 
         .product-card:hover .product-link { gap: 0.75rem; }
 
+        /* Products in development: not links, so no hover lift */
+        .coming-soon { margin-top: 4rem; }
+
+        .coming-soon h3 {
+            text-align: center;
+            color: var(--ax-navy);
+            font-weight: 800;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .coming-soon .coming-soon-sub {
+            text-align: center;
+            color: var(--ax-dark-grey);
+            max-width: 720px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .product-card.soon {
+            background: var(--ax-pale);
+            border: 1px dashed var(--ax-mid-grey);
+        }
+
+        .product-card.soon:hover { transform: none; box-shadow: none; }
+        .product-card.soon .mark-icon { background: var(--ax-dark-grey); }
+        .product-card.soon .product-label,
+        .product-card.soon .product-features li i { color: var(--ax-dark-grey); }
+        .product-card.soon .product-features li { align-items: flex-start; }
+        .product-card.soon .product-features li i { font-size: 0.6rem; line-height: 1.44rem; }
+
+        .product-card.soon .soon-badge {
+            display: inline-block;
+            background: #fef3c7;
+            color: #78350f;
+            border: 1px solid #fcd34d;
+            border-radius: 999px;
+            padding: 0.2rem 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+
+        .product-card.soon .soon-note {
+            color: var(--ax-dark-grey);
+            font-size: 0.9rem;
+            margin: 0;
+            padding-top: 1rem;
+            border-top: 1px solid var(--ax-border);
+        }
+
         /* --- Why NHS --- */
         .why-nhs {
             padding: 5rem 1rem;
@@ -1105,6 +1155,56 @@
                     </div>
                 </a>
             </div>
+
+            <!-- In development: say only what is built or planned, and keep the "not available" line until release -->
+            <div class="coming-soon" id="coming-soon">
+                <h3>In Development</h3>
+                <p class="coming-soon-sub">Two pharmacy labelling products we are working on. They are not yet available or in clinical use, and features may change before release.</p>
+
+                <div class="product-cards">
+                    <div class="product-card soon">
+                        <span class="soon-badge">Coming soon</span>
+                        <div class="product-brand-mark">
+                            <div class="mark-icon"><i class="bi bi-printer-fill" aria-hidden="true"></i></div>
+                            <div class="mark-name">Downtime Labeller</div>
+                        </div>
+                        <div class="product-label">Labels when the dispensing system is down</div>
+                        <p class="product-desc">
+                            A standalone Windows app for hospital pharmacies, to print dispensing labels while the usual
+                            system is unavailable. It is installed on the PC and keeps its records there, with no
+                            Auxtechna server to connect to.
+                        </p>
+                        <ul class="product-features">
+                            <li><i class="bi bi-circle-fill" aria-hidden="true"></i> Medicine search using the hospital's own dm+d release</li>
+                            <li><i class="bi bi-circle-fill" aria-hidden="true"></i> Label preview before printing</li>
+                            <li><i class="bi bi-circle-fill" aria-hidden="true"></i> A worklist for re-entering each item in the main system afterwards</li>
+                            <li><i class="bi bi-circle-fill" aria-hidden="true"></i> A downtime report as PDF or CSV</li>
+                        </ul>
+                        <p class="soon-note">It prints what staff enter. It does not check doses, allergies or interactions, and each PC keeps its own separate records.</p>
+                    </div>
+
+                    <div class="product-card soon">
+                        <span class="soon-badge">Coming soon</span>
+                        <div class="product-brand-mark">
+                            <div class="mark-icon"><i class="bi bi-box-seam-fill" aria-hidden="true"></i></div>
+                            <div class="mark-name">Pre-pack Labelling</div>
+                        </div>
+                        <div class="product-label">Labels and batch records for pre-packs</div>
+                        <p class="product-desc">
+                            A web-based system for hospital pharmacies that over-label or repackage medicines in small
+                            batches. It keeps the label and the batch record together, from the approved product
+                            through to issue to a ward.
+                        </p>
+                        <ul class="product-features">
+                            <li><i class="bi bi-circle-fill" aria-hidden="true"></i> Product and label wording approved before use</li>
+                            <li><i class="bi bi-circle-fill" aria-hidden="true"></i> Batch numbers, expiry dates and source stock recorded</li>
+                            <li><i class="bi bi-circle-fill" aria-hidden="true"></i> Recorded checks, label counts and release</li>
+                            <li><i class="bi bi-circle-fill" aria-hidden="true"></i> Ward issue, returns and recall records</li>
+                        </ul>
+                        <p class="soon-note">It supports an organisation's own procedures. It does not replace them, professional judgement or any licence that is needed.</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -1254,6 +1354,8 @@
                         <option value="pgd">PGD Hub</option>
                         <option value="opc">Outpatient Connects</option>
                         <option value="medicase">MediCase (Training Prescribing)</option>
+                        <option value="downtime-labels">Downtime Labeller (coming soon)</option>
+                        <option value="pre-packs">Pre-pack Labelling (coming soon)</option>
                         <option value="multiple">Multiple products</option>
                         <option value="bespoke">Bespoke Development</option>
                     </select>
